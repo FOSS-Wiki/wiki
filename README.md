@@ -149,10 +149,10 @@ To see all commands and their descriptions just type `just` when in the wiki dir
 | `mediawiki-schema-update` | Update MediaWiki database schema to latest version |
 | `opensearch-reindex` | Reindex OpenSearch in MediaWiki |
 | `opensearch-update` | Update OpenSearch index configuration in MediaWiki |
-| `production-files` | Setup production environment files and configure sitemap service |
+| `production-files` | Setup production environment files and configure systemd services |
 | `restart` | Restart all wiki containers |
 | `run-jobs` | Run pending jobs in MediaWiki |
-| `sitemap` | Setup production sitemap generation as a systemd timer service |
+| `systemd-setup` | Setup sitemap generation and job queue as systemd timer services |
 | `start` | Start all wiki containers |
 | `startup-tasks` | Resetup configurations and OpenSearch index a clean stop or restart |
 | `status` | Display comprehensive status of wiki deployment including containers, health, and database |

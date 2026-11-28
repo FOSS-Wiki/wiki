@@ -1,6 +1,6 @@
 # === Setup Environment Scripts ===
 
-# Setup production environment files and configure sitemap service
+# Setup production environment files and configure systemd services
 production-files:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -12,7 +12,7 @@ production-files:
     echo "# DO NOT EDIT THESE VARIABLES" >> .env
     echo "COMPOSE_FILE=compose.yaml:compose.production.yaml" >> .env
     echo "STACK_NAME=production-wiki" >> .env
-    just sitemap
+    just systemd-setup
     echo "Created .env from .env.example, please ensure .env is configured correctly."
 
 # Setup local development environment files

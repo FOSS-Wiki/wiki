@@ -83,8 +83,8 @@ db-status:
 
 # === System Services ===
 
-# Setup production sitemap generation as a systemd timer service
-sitemap:
+# Setup sitemap generation and job queue as systemd timer services
+systemd-setup:
     #!/usr/bin/env bash
     set -euo pipefail
     just _check-sudo
@@ -93,14 +93,22 @@ sitemap:
     sudo cp systemd/wiki-sitemap.service /etc/systemd/system/
     sudo cp systemd/wiki-sitemap.timer /etc/systemd/system/
 
+    echo "Installing runjobs systemd service files..."
+    sudo cp systemd/wiki-runjobs.service /etc/systemd/system/
+    sudo cp systemd/wiki-runjobs.timer /etc/systemd/system/
+
     echo "Reloading systemd daemon..."
     sudo systemctl daemon-reload
 
-    echo "Enabling and starting sitemap sitemap timer..."
+    echo "Enabling and starting sitemap timer..."
     sudo systemctl enable wiki-sitemap.timer
     sudo systemctl start wiki-sitemap.timer
 
-    echo "Sitemap timer setup complete!"
+    echo "Enabling and starting runjobs timer..."
+    sudo systemctl enable wiki-runjobs.timer
+    sudo systemctl start wiki-runjobs.timer
+
+    echo "Systemd timer setup complete!"
 
 # Resetup all the wiki configurations
 startup-tasks:
@@ -112,12 +120,12 @@ startup-tasks:
 
     echo "Running startup tasks for environment: $ENV"
 
-    echo "Starting sitemap timer..."
+    echo "Starting system timers..."
     if [ "$ENV" = "local" ]; then
         echo "Local environment detected, skipping sitemap timer..."
     elif [ "$ENV" = "production" ]; then
         sudo systemctl start wiki-sitemap.timer
-        sudo systemctl start wiki-sitemap.service
+        sudo systemctl start wiki-runjobs.timer
     else
         echo "Invalid ${ENV} detected."
     fi

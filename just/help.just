@@ -35,7 +35,7 @@ help:
     @echo "  db-status               Verify database connectivity for the wiki"
     @echo ""
     @echo "=== System Services ==="
-    @echo "  sitemap                 Setup sitemap generation as systemd timer"
+    @echo "  systemd-services        Setup sitemap generation and job queue as a systemd timer services"
     @echo "                          \033[43m\033[30mPrivileged\033[0m: Installs systemd service files"
     @echo ""
     @echo "  fix perms               Set all directory permissions to root:admin and 770"
