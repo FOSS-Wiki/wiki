@@ -93,16 +93,6 @@
     "install_type": "git"
   },
   {
-    "extension_name": "OpenIDConnect",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/OpenIDConnect",
-    "install_type": "git"
-  },
-  {
-    "extension_name": "PluggableAuth",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/PluggableAuth",
-    "install_type": "git"
-  },
-  {
     "extension_name": "Popups",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Popups",
     "install_type": "git"
@@ -118,11 +108,6 @@
     "extension_url": "https://github.com/ProfessionalWiki/SimpleBatchUpload",
     "install_type": "composer",
     "post_install_commands": ["php composer.phar update mediawiki/simple-batch-upload"]
-  },
-  {
-    "extension_name": "SiteMetrics",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/SiteMetrics",
-    "install_type": "git"
   },
   {
     "extension_name": "TabberNeue",
