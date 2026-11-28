@@ -1,0 +1,12 @@
+[Unit]
+Description=MediaWiki job queue runner
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+TimeoutStartSec=15min
+ExecStart=/usr/bin/docker exec -u 1000:1000 production-wiki-mediawiki \
+    php /var/www/wiki/mediawiki/maintenance/runJobs.php \
+    --maxtime=840

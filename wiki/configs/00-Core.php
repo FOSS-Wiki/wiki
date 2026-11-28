@@ -235,6 +235,11 @@ $wgAllowSiteCSSOnRestrictedPages = true;
 // https://www.mediawiki.org/wiki/Manual:$wgRestrictUserPageEditing
 $wgRestrictUserPageEditing = true;
 
+// https://www.mediawiki.org/wiki/Manual:$wgJobRunRate
+// Only disable job runs on prod wiki setups
+if ($_ENV['STACK_NAME'] === 'production-wiki') {
+    $wgJobRunRate = 0;
+}
 //######################################################// CSP
 
 // https://www.mediawiki.org/wiki/Manual:$wgCSPHeader
