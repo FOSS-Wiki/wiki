@@ -13,7 +13,7 @@
  */
 
 // https://www.mediawiki.org/wiki/Extension:AbuseFilter
-// wfLoadExtension('AbuseFilter');
+wfLoadExtension('AbuseFilter');
 // https://www.mediawiki.org/wiki/Extension:AntiSpoof
 wfLoadExtension('AntiSpoof');
 // https://www.mediawiki.org/wiki/Extension:AWS
@@ -37,7 +37,7 @@ wfLoadExtension('CodeEditor');
 // https://www.mediawiki.org/wiki/Extension:CodeMirror
 wfLoadExtension('CodeMirror');
 // https://www.mediawiki.org/wiki/Extension:ConfirmEdit
-wfLoadExtensions([ 'ConfirmEdit', 'ConfirmEdit/Turnstile' ]);
+wfLoadExtensions(['ConfirmEdit', 'ConfirmEdit/Turnstile']);
 // https://www.mediawiki.org/wiki/Extension:ConsoleOutput
 wfLoadExtension('ConsoleOutput');
 // https://www.mediawiki.org/wiki/Extension:Description2
@@ -118,6 +118,8 @@ wfLoadExtension('TemplateStylesExtender');
 wfLoadExtension('TextExtracts');
 // https://www.mediawiki.org/wiki/Extension:Thanks
 wfLoadExtension('Thanks');
+// https://www.mediawiki.org/wiki/Extension:TitleBlacklist
+wfLoadExtension('TitleBlacklist');
 // https://www.mediawiki.org/wiki/Extension:UserMerge
 wfLoadExtension('UserMerge');
 // https://www.mediawiki.org/wiki/Extension:VisualEditor
