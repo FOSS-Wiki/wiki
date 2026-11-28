@@ -181,3 +181,12 @@ $wgSearchDigestDateThreshold = 6048001; // 2 Weeks
 // https://github.com/FOSS-Wiki/DiscordEmbed
 
 $wgDiscordServerInvite = $env('DISCORD_INVITE_URL');
+
+//######################################################// WikiSEO
+//https://www.mediawiki.org/wiki/Extension:WikiSEO
+
+$wgWikiSeoDefaultLanguage = 'en';
+$wgWikiSeoDisableLogoFallbackImage = true;
+$wgWikiSeoEnableAutoDescription = true;
+$wgWikiSeoTryCleanAutoDescription = true;
+$wgWikiSeoEnableSocialImages = false;

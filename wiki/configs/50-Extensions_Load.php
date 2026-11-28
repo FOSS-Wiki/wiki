@@ -82,8 +82,6 @@ wfLoadExtension('Nuke');
 wfLoadExtension('OATHAuth');
 // https://www.mediawiki.org/wiki/Extension:OAuth
 wfLoadExtension('OAuth');
-// https://www.mediawiki.org/wiki/Extension:OpenGraphMeta
-wfLoadExtension('OpenGraphMeta');
 // https://www.mediawiki.org/wiki/Extension:PageImages
 wfLoadExtension('PageImages');
 // https://www.mediawiki.org/wiki/Extension:ParserFunctions
@@ -126,3 +124,5 @@ wfLoadExtension('UserMerge');
 wfLoadExtension('VisualEditor');
 // https://www.mediawiki.org/wiki/Extension:WikiEditor
 wfLoadExtension('WikiEditor');
+// https://www.mediawiki.org/wiki/Extension:WikiSEO
+wfLoadExtension('WikiSEO');

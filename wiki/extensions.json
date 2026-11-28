@@ -88,11 +88,6 @@
     "post_install_commands": ["composer install --no-dev"]
   },
   {
-    "extension_name": "OpenGraphMeta",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/OpenGraphMeta",
-    "install_type": "git"
-  },
-  {
     "extension_name": "Popups",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Popups",
     "install_type": "git"
@@ -129,6 +124,11 @@
   {
     "extension_name": "UserMerge",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/UserMerge",
+    "install_type": "git"
+  },
+  {
+    "extension_name": "WikiSEO",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/WikiSEO",
     "install_type": "git"
   }
 ]
