@@ -8,5 +8,5 @@ Type=oneshot
 User=root
 TimeoutStartSec=15min
 ExecStart=/usr/bin/docker exec -u 1000:1000 production-wiki-mediawiki \
-    php /var/www/wiki/mediawiki/maintenance/runJobs.php \
+    php /var/www/wiki/mediawiki/maintenance/run.php runJobs \
     --maxtime=840
