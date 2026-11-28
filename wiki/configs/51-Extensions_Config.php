@@ -157,12 +157,14 @@ $wgNewSignupPageToSURL = 'https://foss.wiki/FW:Code_of_Conduct';
 
 $wgNewSignupPagePPURL = 'https://foss.wiki/FW:Privacy_policy';
 
-//######################################################//  CloudflarePurge
-// https://www.mediawiki.org/wiki/Extension:CloudflarePurge
+//######################################################//  MultiPurge
+// https://www.mediawiki.org/wiki/Extension:MultiPurge
 
-$wgCloudflarePurgeZoneID = $env('CLOUDFLARE_ZONE_ID');
-
-$wgCloudflarePurgeToken = $env('CLOUDFLARE_PURGE_TOKEN');
+$wgMultiPurgeCloudFlareZoneId = $env('CLOUDFLARE_ZONE_ID');
+$wgMultiPurgeCloudFlareApiToken = $env('CLOUDFLARE_PURGE_TOKEN');
+$wgMultiPurgeEnabledServices = [ 'Cloudflare' ];
+$wgMultiPurgeServiceOrder = [ 'Cloudflare' ];
+$wgMultiPurgeRunInQueue = true;
 
 //######################################################// OAuth
 // https://www.mediawiki.org/wiki/Extension:OAuth

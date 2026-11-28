@@ -32,8 +32,6 @@ wfLoadExtension('CirrusSearch');
 wfLoadExtension('Cite');
 // https://www.mediawiki.org/wiki/Extension:CiteThisPage
 wfLoadExtension('CiteThisPage');
-// https://www.mediawiki.org/wiki/Extension:CloudflarePurge
-wfLoadExtension('CloudflarePurge');
 // https://www.mediawiki.org/wiki/Extension:CodeEditor
 wfLoadExtension('CodeEditor');
 // https://www.mediawiki.org/wiki/Extension:CodeMirror
@@ -74,6 +72,8 @@ wfLoadExtension('LoginNotify');
 wfLoadExtension('Math');
 // https://www.mediawiki.org/wiki/Extension:MultimediaViewer
 wfLoadExtension('MultimediaViewer');
+// https://www.mediawiki.org/wiki/Extension:MultiPurge
+wfLoadExtension('MultiPurge');
 // https://www.mediawiki.org/wiki/Extension:NewSignupPage
 wfLoadExtension('NewSignupPage');
 // https://www.mediawiki.org/wiki/Extension:Nuke

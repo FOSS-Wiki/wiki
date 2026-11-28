@@ -28,11 +28,6 @@
     "post_install_commands": ["composer install --no-dev"]
   },
   {
-    "extension_name": "CloudflarePurge",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/CloudflarePurge",
-    "install_type": "git"
-  },
-  {
     "extension_name": "ConsoleOutput",
     "extension_url": "https://github.com/BreezyOps/MediaWiki-ConsoleOutput",
     "install_type": "git",
@@ -75,6 +70,12 @@
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Elastica",
     "install_type": "git",
     "post_install_commands": ["composer install --no-dev"]
+  },
+  {
+    "extension_name": "MultiPurge",
+    "extension_url": "https://github.com/octfx/mediawiki-extensions-MultiPurge",
+    "install_type": "git",
+    "git_branch": "master"
   },
   {
     "extension_name": "NewSignupPage",
