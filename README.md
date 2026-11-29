@@ -59,9 +59,8 @@ Variables marked with a `*` are required. The function they provide may be optio
 | `MEDIAWIKI_VERSION` * | The full version number of MediaWiki you want to use | `1.23` |
 | `MEDIAWIKI_BRANCH` * | The branch of MediaWiki you want to use for extensions | `REL1_23` |
 | `CITIZEN_VERSION` * | The version of the Citizen skin you want to use | `v1.2.3` |
-| `UPGRADE_KEY` * | The key to access the upgrade page. Must be a 16-character alphanumeric string | *Generate using `openssl rand -hex 8`* |
 | `SECRET_KEY` * | The key used for various security-related functions within MediaWiki. Must be a 64-character alphanumeric string | *Generate using `openssl rand -hex 32`* |
-| `DB_SERVER` * | The IP address or hostname of your database server | `db.domain.tld` or `192.168.0.0` |
+| `DB_SERVER` * | The IP address or hostname of your database server | `db.domain.tld` or `192.168.0.10` |
 | `DB_NAME` * | The name of the database used by MediaWiki | `mediawiki` |
 | `DB_USER` * | The username used by MediaWiki to connect to the database | `mediawiki` |
 | `DB_PASSWORD` * | The password used by MediaWiki to connect to the database | `0123456789abcdef` |
@@ -72,27 +71,25 @@ Variables marked with a `*` are required. The function they provide may be optio
 | `SMTP_PASSWORD` | The password for the SMTP username | `0123456789abcdef` |
 | `EMERGENCY_EMAIL` | The email address to send emergency notifications to | `admin@domain.tld` |
 | `SMTP_SENDER` | The email address to send SMTP emails from for password reset emails | `noreply@domain.tld` |
-| `TURNSTILE_SITE_KEY` * | The site key for Cloudflare Turnstile | `0123456789abcdef` |
-| `TURNSTILE_SECRET_KEY` * | The secret key for Cloudflare Turnstile | `0123456789abcdef` |
-| `OPENID_CLIENT_ID` | The client ID for OpenID authentication from Okta | `0123456789abcdef` |
-| `OPENID_CLIENT_SECRET` | The client secret for OpenID authentication from Okta | `0123456789abcdef` |
-| `S3_ENDPOINT` * | The S3 endpoint URL | `https://s3.domain.tld` |
-| `S3_ACCESS_KEY_ID` * | The S3 access key ID | `0123456789abcdef` |
-| `S3_SECRET_ACCESS_KEY` * | The S3 secret access key | `0123456789abcdef` |
-| `S3_BUCKET_NAME` * | The S3 bucket name | `wiki-images` |
-| `S3_BUCKET_DOMAIN` * | The S3 bucket domain | `wiki-images.domain.tld` |
+| `TURNSTILE_SITE_KEY` | The site key for Cloudflare Turnstile | `0123456789abcdef` |
+| `TURNSTILE_SECRET_KEY` | The secret key for Cloudflare Turnstile | `0123456789abcdef` |
+| `S3_ENDPOINT` | The S3 endpoint URL | `https://s3.domain.tld` |
+| `S3_ACCESS_KEY_ID` | The S3 access key ID | `0123456789abcdef` |
+| `S3_SECRET_ACCESS_KEY` | The S3 secret access key | `0123456789abcdef` |
+| `S3_BUCKET_NAME` | The S3 bucket name | `wiki-images` |
+| `S3_BUCKET_DOMAIN` | The S3 bucket domain | `wiki-images.domain.tld` |
 | `SITENAME` * | The Full Wiki Name | `Example Wiki` |
 | `WG_SERVER` * | The full URL the wiki will be accessible from, including the protocol | `https://wiki.domain.tld` |
-| `DISCORD_WEBHOOK_URL` * | Discord Webhook URL | `https://discord.com/api/webhooks/0123456789/abcdef` |
-| `DISCORD_INVITE_URL` * | Discord Invite URL | `https://discord.gg/0123456789` |
-| `CLOUDFLARE_PURGE_TOKEN` * | Cloudflare API token for CloudflarePurge, the token must have Permissions: `Zone → Cache Purge → Purge` for your Zone | `0123456789abcdef` |
-| `CLOUDFLARE_ZONE_ID` * | Cloudflare Zone ID for CloudflarePurge | `0123456789abcdef` |
+| `DISCORD_WEBHOOK_URL` | Discord Webhook URL | `https://discord.com/api/webhooks/0123456789/abcdef` |
+| `DISCORD_INVITE_URL` | Discord Invite URL | `https://discord.gg/0123456789` |
+| `CLOUDFLARE_PURGE_TOKEN` | Cloudflare API token for CloudflarePurge, the token must have Permissions: `Zone → Cache Purge → Purge` for your Zone | `0123456789abcdef` |
+| `CLOUDFLARE_ZONE_ID` | Cloudflare Zone ID for CloudflarePurge | `0123456789abcdef` |
 
-Below are the extra options for **LOCAL** setups. We reccommend not changing any preset values in local setups.
+Below are the extra options for **LOCAL** setups. We recommend not changing any preset values in local setups.
 
-| Variable* | Description      | Example |
+| Variable | Description      | Example |
 |-----------|------------------|---------|
-| `MARIADB_PASSWORD` * | The MariaDB root password. This needs to match `DB_PASSWORD` | `local-mariadb-password` |
+| `MARIADB_PASSWORD` * | The MariaDB MediaWiki user password. This needs to match `DB_PASSWORD` | `local-mariadb-password` |
 | `MARIADB_NAME` * | The MariaDB database name. This needs to match `DB_NAME` | `local-mariadb` |
 | `MARIADB_USER` * | The MariaDB username. This needs to match `DB_USER` | `local-mariadb-user` |
 | `SILO_USER` * | The Silo username. This needs to match `S3_ACCESS_KEY_ID` | `local-silo-user` |

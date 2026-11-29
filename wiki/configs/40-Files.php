@@ -55,3 +55,6 @@ $wgNativeImageLazyLoading = false;
 
 // https://www.mediawiki.org/wiki/Manual:$wgSVGNativeRendering
 $wgSVGNativeRendering = false;
+
+// https://www.mediawiki.org/wiki/Manual:$wgMaxUploadSize
+$wgMaxUploadSize = 67108864; // 64MB

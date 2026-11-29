@@ -12,13 +12,6 @@
  * @link     https://foss.wiki
  */
 
-/*
- * Helper reads to avoid undefined index warnings when env vars are empty.
- */
-$env = static function (string $key, string $default = ''): string {
-    return isset($_ENV[$key]) && $_ENV[$key] !== '' ? (string)$_ENV[$key] : $default;
-};
-
 //#################################################################// TextExtracts
 // https://www.mediawiki.org/wiki/Extension:TextExtracts
 
@@ -134,9 +127,7 @@ $wgScribuntoDefaultEngine = 'luasandbox';
 //######################################################// SimpleBatchUpload
 // https://www.mediawiki.org/wiki/Extension:SimpleBatchUpload
 
-$wgSimpleBatchUploadMaxFilesPerBatch = [
-    '*' => 10,
-];
+$wgSimpleBatchUploadMaxFilesPerBatch = ['*' => 10];
 
 //######################################################// CirrusSearch
 // https://www.mediawiki.org/wiki/Extension:CirrusSearch
@@ -160,11 +151,16 @@ $wgNewSignupPagePPURL = 'https://foss.wiki/FW:Privacy_policy';
 //######################################################//  MultiPurge
 // https://www.mediawiki.org/wiki/Extension:MultiPurge
 
-$wgMultiPurgeCloudFlareZoneId = $env('CLOUDFLARE_ZONE_ID');
-$wgMultiPurgeCloudFlareApiToken = $env('CLOUDFLARE_PURGE_TOKEN');
-$wgMultiPurgeEnabledServices = [ 'Cloudflare' ];
-$wgMultiPurgeServiceOrder = [ 'Cloudflare' ];
-$wgMultiPurgeRunInQueue = true;
+$cloudflareZoneId = $env('CLOUDFLARE_ZONE_ID');
+$cloudflarePurgeToken = $env('CLOUDFLARE_PURGE_TOKEN');
+
+if ($cloudflareZoneId !== '' && $cloudflarePurgeToken !== '') {
+    $wgMultiPurgeCloudFlareZoneId = $cloudflareZoneId;
+    $wgMultiPurgeCloudFlareApiToken = $cloudflarePurgeToken;
+    $wgMultiPurgeEnabledServices = [ 'Cloudflare' ];
+    $wgMultiPurgeServiceOrder = [ 'Cloudflare' ];
+    $wgMultiPurgeRunInQueue = ($wgJobRunRate === 0);
+}
 
 //######################################################// OAuth
 // https://www.mediawiki.org/wiki/Extension:OAuth

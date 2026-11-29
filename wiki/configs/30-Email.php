@@ -19,10 +19,10 @@ $wgEnableEmail = true;
 $wgEnableUserEmail = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgEmergencyContact
-$wgEmergencyContact = $_ENV['EMERGENCY_EMAIL'];
+$wgEmergencyContact = $env('EMERGENCY_EMAIL', 'noreply@invalid.invalid');
 
 // https://www.mediawiki.org/wiki/Manual:$wgPasswordSender
-$wgPasswordSender = $_ENV['SMTP_SENDER'];
+$wgPasswordSender = $env('SMTP_SENDER', 'noreply@invalid.invalid');
 
 // https://www.mediawiki.org/wiki/Manual:$wgEmailAuthentication
 $wgEmailAuthentication = true;

@@ -13,26 +13,34 @@
  */
 
 // Load environment variables from .env file using phpdotenv
-if (file_exists('/var/www/wiki/vendor/autoload.php')) {
-    include_once '/var/www/wiki/vendor/autoload.php';
-    $dotenv = Dotenv\Dotenv::createImmutable('/var/www/wiki');
-    $dotenv->safeLoad();
-}
+require_once '/var/www/wiki/vendor/autoload.php';
+$dotenv = Dotenv\Dotenv::createImmutable('/var/www/wiki');
+$dotenv->load();
+$env = static function (string $key, ?string $default = ''): string {
+    $value = $_ENV[$key] ?? '';
+    if ($value !== '') {
+        return (string)$value;
+    }
+    if ($default === null) {
+        throw new RuntimeException("Missing required environment variable: $key");
+    }
+    return $default;
+};
 
 //######################################################// URL and CDN
 // https://www.mediawiki.org/wiki/Manual:Short_URL1
 
 // https://www.mediawiki.org/wiki/Manual:$wgSitename
-$wgSitename = $_ENV['SITENAME'];
+$wgSitename = $env('SITENAME', 'Mediawiki');
 
 // https://www.mediawiki.org/wiki/Manual:$wgMetaNamespace
 $wgMetaNamespace = "FW";
 
 // https://www.mediawiki.org/wiki/Manual:$wgUpgradeKey
-$wgUpgradeKey = $_ENV['UPGRADE_KEY'];
+$wgUpgradeKey = false;
 
 // https://www.mediawiki.org/wiki/Manual:$wgSecretKey
-$wgSecretKey = $_ENV['SECRET_KEY'];
+$wgSecretKey = $env('SECRET_KEY', null);
 
 // https://www.mediawiki.org/wiki/Manual:$wgAuthenticationTokenVersion
 $wgAuthenticationTokenVersion = "1"; // Changing this will log out all sessions
@@ -40,7 +48,7 @@ $wgAuthenticationTokenVersion = "1"; // Changing this will log out all sessions
 //######################################################// URL and CDN
 
 // https://www.mediawiki.org/wiki/Manual:$wgServer
-$wgServer = $_ENV['WG_SERVER'];
+$wgServer = $env('WG_SERVER', null);
 
 // https://www.mediawiki.org/wiki/Manual:$wgMainPageIsDomainRoot
 $wgMainPageIsDomainRoot = true;
@@ -143,21 +151,21 @@ $wgDBssl = false;
 // https://www.mediawiki.org/wiki/Manual:$wgDBTableOptions
 $wgDBTableOptions = "ENGINE=InnoDB, DEFAULT CHARSET=binary";
 
-$wgDBserver = $_ENV['DB_SERVER'];
-$wgDBname = $_ENV['DB_NAME'];
-$wgDBuser = $_ENV['DB_USER'];
-$wgDBpassword = $_ENV['DB_PASSWORD'];
+$wgDBserver = $env('DB_SERVER', null);
+$wgDBname = $env('DB_NAME', null);
+$wgDBuser = $env('DB_USER', null);
+$wgDBpassword = $env('DB_PASSWORD', null);
 
 //######################################################// SMTP
 
 $wgSMTP = [
-  "host"      => $_ENV['SMTP_HOST'],
-  "IDHost"    => $_ENV['SMTP_DOMAIN'],
-  "localhost" => $_ENV['SMTP_DOMAIN'],
-  "port"      => $_ENV['SMTP_PORT'],
+  "host"      => $env('SMTP_HOST', ''),
+  "IDHost"    => $env('SMTP_DOMAIN', ''),
+  "localhost" => $env('SMTP_DOMAIN', ''),
+  "port"      => (int)$env('SMTP_PORT', '587'),
   "auth"      => true,
-  "username"  => $_ENV['SMTP_USERNAME'],
-  "password"  => $_ENV['SMTP_PASSWORD'] ?? '',
+  "username"  => $env('SMTP_USERNAME', ''),
+  "password"  => $env('SMTP_PASSWORD', ''),
 ];
 
 //######################################################// Caching
@@ -237,9 +245,10 @@ $wgRestrictUserPageEditing = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgJobRunRate
 // Only disable job runs on prod wiki setups
-if ($_ENV['STACK_NAME'] === 'production-wiki') {
+if ($env('STACK_NAME') === 'production-wiki') {
     $wgJobRunRate = 0;
 }
+
 //######################################################// CSP
 
 // https://www.mediawiki.org/wiki/Manual:$wgCSPHeader
