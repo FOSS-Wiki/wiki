@@ -15,6 +15,17 @@
  * @link     https://foss.wiki
  */
 
+//######################################################// General Configs
+
+// https://www.mediawiki.org/wiki/Manual:$wgAvailableRights
+$wgAvailableRights[] = 'template-editing';
+$wgAvailableRights[] = 'module-editing';
+$wgAvailableRights[] = 'meta-editing';
+
+$wgNamespaceProtection[10] = ['template-editing']; // Template:
+$wgNamespaceProtection[828] = ['module-editing']; // Module:
+$wgNamespaceProtection[4] = ['meta-editing']; // FW:
+
 // https://www.mediawiki.org/wiki/Manual:$wgAutoCreateTempUser
 // Enable temp accounts with 30 day lifespan and warning after 14 days
 $wgAutoCreateTempUser['enabled'] = true;
@@ -23,6 +34,8 @@ $wgAutoCreateTempUser['notifyBeforeExpirationDays'] = 14;
 
 // https://www.mediawiki.org/wiki/Manual:$wgPrivilegedGroups
 $wgPrivilegedGroups = ['bureaucrat', 'interface-admin', 'sysop', 'steward'];
+
+//######################################################// Group Permissions
 
 // everyone
 $wgGroupPermissions['*']['createpage'] = false;

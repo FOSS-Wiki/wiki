@@ -12,40 +12,6 @@
  * @link     https://foss.wiki
  */
 
-//#################################################################// TextExtracts
-// https://www.mediawiki.org/wiki/Extension:TextExtracts
-
-$wgExtractsRemoveClasses = [
-    'ul.gallery',
-    'gallery',
-    'code',
-    '.metadata'
-];
-
-//######################################################// VisualEditor
-// https://www.mediawiki.org/wiki/Extension:VisualEditor
-
-$wgVisualEditorAvailableNamespaces = [
-    'Guides' => true,
-    'Project' => true
-];
-$wgVisualEditorEnableDiffPageBetaFeature = true;
-$wgVisualEditorUseSingleEditTab = true;
-$wgDefaultUserOptions['visualeditor-enable'] = 1;
-$wgDefaultUserOptions['visualeditor-editor'] = 'visualeditor';
-
-//######################################################// ConfirmEdit
-// https://www.mediawiki.org/wiki/Extension:ConfirmEdit
-
-$turnstileSiteKey = $env('TURNSTILE_SITE_KEY');
-$turnstileSecretKey = $env('TURNSTILE_SECRET_KEY');
-
-if ($turnstileSiteKey !== '' && $turnstileSecretKey !== '') {
-    $wgCaptchaClass = MediaWiki\Extension\ConfirmEdit\Turnstile\Turnstile::class;
-    $wgTurnstileSiteKey = $turnstileSiteKey;
-    $wgTurnstileSecretKey = $turnstileSecretKey;
-}
-
 //######################################################// AWS
 // https://www.mediawiki.org/wiki/Extension:AWS
 
@@ -80,10 +46,49 @@ if (
     ];
 }
 
+//######################################################// CheckUser
+// https://www.mediawiki.org/wiki/Extension:CheckUser
+
+$wgCheckUserLogSuccessfulBotLogins = true;
+$wgCheckUserLogLogins = true;
+$wgCUDMaxAge = 5184000; // 60 Days
+
+//######################################################// CirrusSearch
+// https://www.mediawiki.org/wiki/Extension:CirrusSearch
+// https://www.mediawiki.org/wiki/Manual:$wgSearchType
+
+$wgSearchType = 'CirrusSearch';
+$wgCirrusSearchUseCompletionSuggester = 'yes';
+$wgCirrusSearchServers = [[ 'host' => 'opensearch', 'port' => 9200 ]];
+
+//######################################################// CodeMirror
+// https://www.mediawiki.org/wiki/Extension:CodeMirror
+// https://www.mediawiki.org/wiki/Manual:$wgDefaultUserOptions
+
+$wgDefaultUserOptions['usecodemirror'] = true;
+
+//######################################################// ConfirmEdit
+// https://www.mediawiki.org/wiki/Extension:ConfirmEdit
+
+$turnstileSiteKey = $env('TURNSTILE_SITE_KEY');
+$turnstileSecretKey = $env('TURNSTILE_SECRET_KEY');
+
+if ($turnstileSiteKey !== '' && $turnstileSecretKey !== '') {
+    $wgCaptchaClass = MediaWiki\Extension\ConfirmEdit\Turnstile\Turnstile::class;
+    $wgTurnstileSiteKey = $turnstileSiteKey;
+    $wgTurnstileSecretKey = $turnstileSecretKey;
+}
+
+//######################################################// Description2
+// https://www.mediawiki.org/wiki/Extension:Description2
+
+$wgEnableMetaDescriptionFunctions = true;
+
 //######################################################// Discord
 // https://www.mediawiki.org/wiki/Extension:Discord
 
 $discordWebhook = $env('DISCORD_WEBHOOK_URL');
+
 if ($discordWebhook !== '') {
     $wgDiscordWebhookURL = [ $discordWebhook ];
     $wgDiscordUseEmojis = true;
@@ -96,22 +101,10 @@ if ($discordWebhook !== '') {
     ];
 }
 
-//######################################################// CheckUser
-// https://www.mediawiki.org/wiki/Extension:CheckUser
+//######################################################// DiscordEmbed
+// https://github.com/FOSS-Wiki/DiscordEmbed
 
-$wgCheckUserLogSuccessfulBotLogins = false;
-$wgCheckUserLogLogins = true;
-$wgCUDMaxAge = 5184000; // 60 Days
-
-//######################################################// Description2
-// https://www.mediawiki.org/wiki/Extension:Description2
-
-$wgEnableMetaDescriptionFunctions = true;
-
-//######################################################// CodeMirror
-// https://www.mediawiki.org/wiki/Extension:CodeMirror
-
-$wgDefaultUserOptions['usecodemirror'] = true;
+$wgDiscordServerInvite = $env('DISCORD_INVITE_URL');
 
 //######################################################// Drafts
 // https://www.mediawiki.org/wiki/Extension:Drafts
@@ -119,36 +112,7 @@ $wgDefaultUserOptions['usecodemirror'] = true;
 $egDraftsAutoSaveInputBased = true;
 $egDraftsAutoSaveWait = 15;
 
-//######################################################// Scribunto
-// https://www.mediawiki.org/wiki/Extension:Scribunto
-
-$wgScribuntoDefaultEngine = 'luasandbox';
-
-//######################################################// SimpleBatchUpload
-// https://www.mediawiki.org/wiki/Extension:SimpleBatchUpload
-
-$wgSimpleBatchUploadMaxFilesPerBatch = ['*' => 10];
-
-//######################################################// CirrusSearch
-// https://www.mediawiki.org/wiki/Extension:CirrusSearch
-
-$wgSearchType = 'CirrusSearch';
-$wgCirrusSearchUseCompletionSuggester = 'yes';
-$wgCirrusSearchServers = [
-    [ 'host' => 'opensearch', 'port' => 9200 ],
-];
-
-// Keep search updates enabled so the job queue can index new edits.
-$wgDisableSearchUpdate = false;
-
-//######################################################// NewSignupPage
-// https://www.mediawiki.org/wiki/Extension:NewSignupPage
-
-$wgNewSignupPageToSURL = 'https://foss.wiki/FW:Code_of_Conduct';
-
-$wgNewSignupPagePPURL = 'https://foss.wiki/FW:Privacy_policy';
-
-//######################################################//  MultiPurge
+//######################################################// MultiPurge
 // https://www.mediawiki.org/wiki/Extension:MultiPurge
 
 $cloudflareZoneId = $env('CLOUDFLARE_ZONE_ID');
@@ -162,6 +126,12 @@ if ($cloudflareZoneId !== '' && $cloudflarePurgeToken !== '') {
     $wgMultiPurgeRunInQueue = ($wgJobRunRate === 0);
 }
 
+//######################################################// NewSignupPage
+// https://www.mediawiki.org/wiki/Extension:NewSignupPage
+
+$wgNewSignupPageToSURL = 'https://foss.wiki/FW:Code_of_Conduct';
+$wgNewSignupPagePPURL = 'https://foss.wiki/FW:Privacy_policy';
+
 //######################################################// OAuth
 // https://www.mediawiki.org/wiki/Extension:OAuth
 
@@ -169,19 +139,46 @@ if ($cloudflareZoneId !== '' && $cloudflarePurgeToken !== '') {
 $wgMWOAuthSharedUserIDs = true;
 $wgMWOAuthSharedUserSource = 'local';
 
-//#####################################################// SearchDigest
+//######################################################// Scribunto
+// https://www.mediawiki.org/wiki/Extension:Scribunto
+
+$wgScribuntoDefaultEngine = 'luasandbox';
+
+//######################################################// SearchDigest
 // https://www.mediawiki.org/wiki/Extension:SearchDigest
 
 $wgSearchDigestMinimumMisses = 1;
 $wgSearchDigestDateThreshold = 6048001; // 2 Weeks
 
-//######################################################// DiscordEmbed
-// https://github.com/FOSS-Wiki/DiscordEmbed
+//######################################################// SimpleBatchUpload
+// https://www.mediawiki.org/wiki/Extension:SimpleBatchUpload
 
-$wgDiscordServerInvite = $env('DISCORD_INVITE_URL');
+$wgSimpleBatchUploadMaxFilesPerBatch = ['*' => 10];
+
+//######################################################// TextExtracts
+// https://www.mediawiki.org/wiki/Extension:TextExtracts
+
+$wgExtractsRemoveClasses = [
+    'ul.gallery',
+    'gallery',
+    'code',
+    '.metadata'
+];
+
+//######################################################// VisualEditor
+// https://www.mediawiki.org/wiki/Extension:VisualEditor
+
+$wgVisualEditorAvailableNamespaces = [
+    'Guides' => true,
+    'Project' => true
+];
+$wgVisualEditorEnableDiffPageBetaFeature = true;
+$wgVisualEditorUseSingleEditTab = true;
+$wgDefaultUserOptions['visualeditor-enable'] = 1;
+$wgDefaultUserOptions['visualeditor-editor'] = 'visualeditor';
 
 //######################################################// WikiSEO
-//https://www.mediawiki.org/wiki/Extension:WikiSEO
+// https://www.mediawiki.org/wiki/Extension:WikiSEO
 
 $wgWikiSeoDefaultLanguage = 'en';
 $wgWikiSeoDisableLogoFallbackImage = true;

@@ -25,3 +25,6 @@ $wgEdititis = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgAllowUserCss
 $wgAllowUserCss = true;
+
+// https://www.mediawiki.org/wiki/Manual:$wgAllowSiteCSSOnRestrictedPages
+$wgAllowSiteCSSOnRestrictedPages = true;
