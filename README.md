@@ -12,42 +12,52 @@ This repository contains Mediawiki configurations used for the deployment of [fo
 > - A running and accessible [MariaDB](https://mariadb.org) server which is version 10.3 or higher, we recommend having this either as a managed service or having a dedicated server running MariaDB.
 > - A running and accessible S3 server or configured provider, we recommend [Cloudflare's R2 service](https://www.cloudflare.com/en-gb/developer-platform/products/r2/).
 
-1. Install the dependencies on your server or local machine:
+1: Install the dependencies on your server or local machine:
    - [Docker](https://docs.docker.com/get-docker/)
    - [git](https://git-scm.com/install/linux)
    - [Docker Compose](https://docs.docker.com/compose/install/)
    - [just](https://github.com/casey/just)
 
-2. Clone this repository, we recommend cloning the repository to `/opt/mediawiki`
+2: Clone this repository, we recommend cloning the repository to `/opt/mediawiki`
 ```bash
     git clone https://github.com/FOSS-Wiki/wiki mediawiki
 ```
 
-1. Navigate to the cloned directory
+3: Navigate to the cloned directory
 ```bash
     cd /opt/mediawiki
 ```
 
-1. Run the file setup scripts, switch {ENV} with local or production.
+4: Run the file setup scripts, switch {ENV} with local or production.
 ```bash
     just {ENV}-files
 ```
 
-1. Fill out the `.env` file as required with the values explained below.
+5: Fill out the `.env` file as required with the values explained below.
 
-2. Start the Mediawiki instance
+6: Start the Mediawiki instance
 ```bash
     just start
 ```
 
-1. Initialize the Mediawiki instance
+7: Initialize the Mediawiki instance
 ```bash
     just mediawiki-init
     just startup-tasks
     just fix-perms
 ```
 
-1. Access the Mediawiki instance in your web browser at `https://{localhost:3000 | domain.tld}`
+7b: If you are running a **local** instance, you will need to run the following command for upload support:
+```bash
+    just local-s3-init
+```
+
+7c: If you are running a **production** instance, you will need to run the following command for SystemD Timer setup:
+```bash
+    just systemd-setup
+```
+
+8: Access the Mediawiki instance in your web browser at `https://{localhost:3000 | domain.tld}`
 
 # Environment Variables
 
@@ -97,9 +107,7 @@ Below are the extra options for **LOCAL** setups. We recommend not changing any 
 
 # Notes for System Administrators
 
-- We do not suggest editing the compose files, they will be replaced on updates. If you update using our Just scripts you will be warned of this on an update.
 - If possible avoid running `docker compose` commands directly, instead use the provided `just` commands to ensure proper operation. These are designed to handle checks and ensure smooth operation of the wiki deployment.
-- Any changes to files in the `wiki/` directory will require a clean restart to take effect. Use `just clean-restart` to perform this action safely.
 - To fully utilise the image you will require a host OS which utilises Systemd as its init system. You can still run without systemd but certain features will not be available.
 
 ## Project Overview
@@ -114,12 +122,13 @@ Below are the extra options for **LOCAL** setups. We recommend not changing any 
 | `wiki/extensions.json` | MediaWiki extension manifest |
 | `wiki/install_extensions.py` | Python script for extension installation |
 | `wiki/LocalSettings.php` | MediaWiki configuration file which loads config modules in `wiki/configs/` |
-| `wiki/php.ini` | PHP runtime configuration |
+| `wiki/php.ini` | PHP runtime configurations |
+| `wiki/zzz-fpm-pool.conf` | PHP-FPM pool configurations |
 | `wiki/robots.txt` | Crawler instructions |
 | `wiki/security-at-fosswiki_public.asc` | FOSS Wiki PGP public key |
 | `wiki/.well-known/security.txt` | Security reporting instructions |
 | `wiki/configs/` | Numbered configuration modules (00-99) ensuring correct load order |
-| `wiki/.well-known` | Symlinked files for RFC compliance |
+| `wiki/fonts/` | Fonts used by the wiki |
 | `compose.yaml` | Docker Compose configuration template (environment specific extensions available) |
 | `env.example` | Environment variables template (`.env.local.example` available for local configs)  |
 | `Dockerfile` | MediaWiki container build configuration |
@@ -127,6 +136,7 @@ Below are the extra options for **LOCAL** setups. We recommend not changing any 
 | `just/` | Modular task automation recipes for operations and setup |
 | `systemd/` | Automated maintenance tasks service and timer files |
 | `nginx/` | NGINX configuration files and error code pages |
+| `overrides/` | PHP override files for live changes to MediaWiki |
 
 # Just Commands
 Before running any `just` commands, ensure you have read the `just help` command for important information and the dangers of certain commands.
@@ -156,6 +166,7 @@ To see all commands and their descriptions just type `just` when in the wiki dir
 | `stop` | Stop all running wiki containers |
 | `update` | Pull latest code, updates compose.yaml from template, and restarts wiki containers |
 | `local-s3-init` | Initialize Silo S3 Instance Bucket |
+
 # License
 
 Copyright 2026 FOSS Wiki and Contributors
@@ -176,6 +187,7 @@ We gratefully acknowledge the use of the following projects which are incorporat
 | Composer | [https://getcomposer.org](https://getcomposer.org) | MIT |
 | Docker | [https://www.docker.com](https://www.docker.com) | Apache-2.0 |
 | Docker Compose | [https://github.com/docker/compose](https://github.com/docker/compose) | Apache-2.0 |
+| Fira Mono | [https://fonts.google.com/specimen/Fira+Mono](https://fonts.google.com/specimen/Fira+Mono) | OFL-1.1 |
 | Hadolint | [https://github.com/hadolint/hadolint](https://github.com/hadolint/hadolint) | GPL-3.0 |
 | just | [https://github.com/casey/just](https://github.com/casey/just) | CC0-1.0 |
 | MariaDB | [https://mariadb.org](https://mariadb.org) | GPL-2.0 |
@@ -195,3 +207,4 @@ We have built this project with massive help from the open source nature of the 
 
 - [Star Citizen Wiki](https://github.com/StarCitizenTools/sct-docker-images)
 - [WikimediaCustomizations](https://github.com/wikimedia/mediawiki-extensions-WikimediaCustomizations)
+- [MediaWiki Wiki](https://www.mediawiki.org)
