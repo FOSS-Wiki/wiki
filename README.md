@@ -145,28 +145,25 @@ To see all commands and their descriptions just type `just` when in the wiki dir
 
 | Command | Description |
 |---------|-------------|
-| `clean-restart` | Restart all wiki containers and removes cache volumes |
-| `clean-stop` | Stop all wiki containers and removes cache volumes |
+| `build` | Build and pull all wiki images |
 | `db-status` | Verify database connectivity for the wiki |
-| `fix-perms` | Fix directory and file permissions (root:admin 770, .env 774) |
+| `fix-perms` | Fix directory and file permissions (root:admin 770, .env 774). **Privileged**: Changes host permissions |
 | `health` | Check health status of all wiki containers |
 | `help` | Display comprehensive help for all available commands |
-| `local-files` | Setup local development environment files |
-| `mediawiki-init` | Initialize MediaWiki database and create admin user |
-| `mediawiki-schema-update` | Update MediaWiki database schema to latest version |
+| `local-files` | Setup local development environment files. **DESTRUCTIVE**: Overwrites existing .env files |
+| `local-s3-init` | Initialize Silo S3 Instance Bucket. **WARNING**: This is ONLY for local environments |
+| `mediawiki-init` | Initialize MediaWiki database. **DESTRUCTIVE**: Resets MediaWiki and database, only use on fresh installs |
+| `mediawiki-schema-update` | Update MediaWiki database schema to latest version. **DESTRUCTIVE**: Modifies database schema, backup recommended |
 | `opensearch-reindex` | Reindex OpenSearch in MediaWiki |
 | `opensearch-update` | Update OpenSearch index configuration in MediaWiki |
-| `production-files` | Setup production environment files and configure systemd services |
-| `restart` | Restart all wiki containers |
+| `production-files` | Setup production environment files and configure systemd services. **DESTRUCTIVE**: Overwrites existing .env files. **Privileged**: Installs systemd service files |
+| `restart` | Stop and restart all wiki containers |
 | `run-jobs` | Run pending jobs in MediaWiki |
-| `systemd-setup` | Setup sitemap generation and job queue as systemd timer services |
 | `start` | Start all wiki containers |
-| `startup-tasks` | Resetup configurations and OpenSearch index a clean stop or restart |
 | `status` | Display comprehensive status of wiki deployment including containers, health, and database |
 | `stop` | Stop all running wiki containers |
-| `update` | Pull latest code, updates compose.yaml from template, and restarts wiki containers |
-| `local-s3-init` | Initialize Silo S3 Instance Bucket |
-
+| `systemd-setup` | Setup sitemap generation and job queue as systemd timer services. **Privileged**: Installs systemd service files |
+| `update` | Pull latest code, build while running, then swap containers. **DESTRUCTIVE**: Pulls new code and updates containers, check changelog before running. **Privileged**: Changes host permissions |
 # License
 
 Copyright 2026 FOSS Wiki and Contributors

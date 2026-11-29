@@ -11,7 +11,7 @@ _verify-file file:
         exit 1
     fi
 
-# Detect the environment (local/production) from the filename
+# Detect the environment (local/production) from the env
 _detect-env:
     #!/usr/bin/env bash
     set -euo pipefail

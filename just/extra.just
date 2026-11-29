@@ -83,61 +83,6 @@ db-status:
 
 # === System Services ===
 
-# Setup sitemap generation and job queue as systemd timer services
-systemd-setup:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    just _check-sudo
-
-    echo "Installing sitemap systemd service files..."
-    sudo cp systemd/wiki-sitemap.service /etc/systemd/system/
-    sudo cp systemd/wiki-sitemap.timer /etc/systemd/system/
-
-    echo "Installing runjobs systemd service files..."
-    sudo cp systemd/wiki-runjobs.service /etc/systemd/system/
-    sudo cp systemd/wiki-runjobs.timer /etc/systemd/system/
-
-    echo "Reloading systemd daemon..."
-    sudo systemctl daemon-reload
-
-    echo "Enabling and starting sitemap timer..."
-    sudo systemctl enable wiki-sitemap.timer
-    sudo systemctl start wiki-sitemap.timer
-
-    echo "Enabling and starting runjobs timer..."
-    sudo systemctl enable wiki-runjobs.timer
-    sudo systemctl start wiki-runjobs.timer
-
-    echo "Systemd timer setup complete!"
-
-# Resetup all the wiki configurations
-startup-tasks:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    just _check-containers
-    just _check-sudo
-    ENV=$(just _detect-env)
-
-    echo "Running startup tasks for environment: $ENV"
-
-    echo "Starting system timers..."
-    if [ "$ENV" = "local" ]; then
-        echo "Local environment detected, skipping sitemap timer..."
-    elif [ "$ENV" = "production" ]; then
-        sudo systemctl start wiki-sitemap.timer
-        sudo systemctl start wiki-runjobs.timer
-    else
-        echo "Invalid ${ENV} detected."
-    fi
-
-    echo "Updating OpenSearch index config..."
-    just opensearch-update
-
-    echo "Reindexing OpenSearch..."
-    just opensearch-reindex
-
-    echo "Startup tasks complete!"
-
 # Fix directory and file permissions (root:admin 770, .env 774, nginx/*.html 774)
 fix-perms:
     #!/usr/bin/env bash

@@ -1,4 +1,4 @@
-# Build wiki images
+# Build and pull all wiki images
 build:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -30,7 +30,6 @@ stop:
 restart:
     #!/usr/bin/env bash
     set -euo pipefail
-    just _check-containers
 
     echo "Stopping wiki containers..."
     just stop
@@ -62,13 +61,3 @@ update:
 
     echo "Recreating updated containers..."
     docker compose up -d --remove-orphans
-
-    # Ensures containers have started before running tasks
-    echo "Applying startup tasks..."
-    for i in {1..60}; do
-        if just _containers-running; then break; fi
-        sleep 2
-    done
-    sleep 5
-    just startup-tasks
-    echo "Update complete!"

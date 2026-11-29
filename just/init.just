@@ -29,7 +29,7 @@ local-files:
     echo "STACK_NAME=local-wiki" >> .env
     echo "Created .env from .env.local.example, please ensure .env is configured correctly."
 
-# Initialize MediaWiki database and create admin user
+# Initialize MediaWiki database
 mediawiki-init:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -37,7 +37,6 @@ mediawiki-init:
     just _destructive-warning "Are you sure you want to do this? This will reset your entire MediaWiki installation and database."
     just _verify-file .env
     just _check-containers
-    ENV=$(just _detect-env)
 
     # Extract database credentials from .env
     DB_USER=$(grep "^DB_USER=" .env | cut -d'=' -f2 | tr -d '"')
@@ -46,16 +45,6 @@ mediawiki-init:
         echo -e "\n\033[1;37m\033[41m ERROR \033[0m \033[1;31mRequired variables not found in .env (DB_USER, DB_PASSWORD)\033[0m\n"
         exit 1
     fi
-
-    # Generate secure random admin password
-    ADMIN_PASSWORD=$(openssl rand -base64 32 | tr -d "=+/" | cut -c1-20)
-    echo ""
-    echo "=========================================="
-    echo "IMPORTANT: Save this admin password now! It won't be shown again."
-    echo "Admin password: $ADMIN_PASSWORD"
-    echo "This is to login to MediaWiki as the initial admin."
-    echo "=========================================="
-    echo ""
 
     # Run MediaWiki pre-configured installation
     docker compose exec mediawiki php /var/www/wiki/mediawiki/maintenance/run.php installPreConfigured \
@@ -66,6 +55,7 @@ mediawiki-init:
     # Run database schema updates
     docker compose exec mediawiki php /var/www/wiki/mediawiki/maintenance/update.php --quick
 
+# Initialize Silo S3 Instance Bucket
 local-s3-init:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -82,5 +72,29 @@ local-s3-init:
         echo "This can only be run on local environments!"
     fi
 
+# Setup sitemap generation and job queue as systemd timer services
+systemd-setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just _check-sudo
 
+    echo "Installing sitemap systemd service files..."
+    sudo cp systemd/wiki-sitemap.service /etc/systemd/system/
+    sudo cp systemd/wiki-sitemap.timer /etc/systemd/system/
 
+    echo "Installing runjobs systemd service files..."
+    sudo cp systemd/wiki-runjobs.service /etc/systemd/system/
+    sudo cp systemd/wiki-runjobs.timer /etc/systemd/system/
+
+    echo "Reloading systemd daemon..."
+    sudo systemctl daemon-reload
+
+    echo "Enabling and starting sitemap timer..."
+    sudo systemctl enable wiki-sitemap.timer
+    sudo systemctl start wiki-sitemap.timer
+
+    echo "Enabling and starting runjobs timer..."
+    sudo systemctl enable wiki-runjobs.timer
+    sudo systemctl start wiki-runjobs.timer
+
+    echo "Systemd timer setup complete!"
