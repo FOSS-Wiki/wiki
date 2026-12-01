@@ -77,6 +77,7 @@ if ($turnstileSiteKey !== '' && $turnstileSecretKey !== '') {
     $wgCaptchaClass = MediaWiki\Extension\ConfirmEdit\Turnstile\Turnstile::class;
     $wgTurnstileSiteKey = $turnstileSiteKey;
     $wgTurnstileSecretKey = $turnstileSecretKey;
+    $wgCaptchaBadLoginAttempts = 1;
 }
 
 //######################################################// Description2
