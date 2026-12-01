@@ -205,3 +205,5 @@ We have built this project with massive help from the open source nature of the 
 - [Star Citizen Wiki](https://github.com/StarCitizenTools/sct-docker-images)
 - [WikimediaCustomizations](https://github.com/wikimedia/mediawiki-extensions-WikimediaCustomizations)
 - [MediaWiki Wiki](https://www.mediawiki.org)
+- [Runescape Wiki robots.txt](https://runescape.wiki/robots.txt)
+- [TecharoHQ robots.txt](https://github.com/TecharoHQ/anubis/blob/main/web/static/robots.txt)

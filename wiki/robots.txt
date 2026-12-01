@@ -12,28 +12,27 @@ Disallow:
 #######################
 User-agent: *
 
-# index.php Blocking
-Disallow: /index.php
-Disallow: /index.php/
+# index.php should not be indexed
+Disallow: /*index.php
 
-# Block specific namespaces and internal directories
+# Block non content namespaces
 Disallow: /Help
-Disallow: /mediawiki
-Disallow: /MediaWiki
+Disallow: /mediawiki:
 Disallow: /MediaWiki:
-Disallow: /special
-Disallow: /Special
+Disallow: /special:
 Disallow: /Special:
-Disallow: /template
-Disallow: /Template
+Disallow: /template:
 Disallow: /Template:
-Disallow: /user
-Disallow: /User
+Disallow: /module:
+Disallow: /Module:
+Disallow: /user:
 Disallow: /User:
-Disallow: /file
-Disallow: /File
+Disallow: /file:
 Disallow: /File:
+
+# Block internal dirs
 Disallow: /skins/
+Disallow: /extensions/
 Disallow: /cdn-cgi/
 Disallow: /cors/
 Disallow: /geoip$
@@ -41,8 +40,8 @@ Disallow: /rest_v1/
 Disallow: /tags/
 
 # Block direct API access
-Disallow: /api.php
-Disallow: /rest.php
+Disallow: /*api.php
+Disallow: /*rest.php
 
 # Block query parameters related to actions and views
 Disallow: /*?action=
@@ -65,6 +64,16 @@ Disallow: /*?useskin=
 Disallow: /*?*&useskin=
 Disallow: /*?veaction=
 Disallow: /*?*&veaction=
+Disallow: /*?filefrom=
+Disallow: /*?*&filefrom=
+Disallow: /*?fileuntil=
+Disallow: /*?*&fileuntil=
+Disallow: /*?navbox=
+Disallow: /*?*&navbox=
+Disallow: /*?pageuntil=
+Disallow: /*?*&pageuntil=
+Disallow: /*?pagefrom=
+Disallow: /*?*&pagefrom=
 Disallow: /*?diff=
 Disallow: /*?*&diff=
 Disallow: /*?curid=
@@ -73,40 +82,13 @@ Disallow: /*?search=
 Disallow: /*?*&search=
 Disallow: /*?section=
 Disallow: /*?*&section=
-Disallow: /*?navbox=
-Disallow: /*?*&navbox=
-Disallow: /*?filefrom=
-Disallow: /*?*&filefrom=
-Disallow: /*?fileuntil=
-Disallow: /*?*&fileuntil=
-Disallow: /*?pagefrom=
-Disallow: /*?*&pagefrom=
-Disallow: /*?pageuntil=
-Disallow: /*?*&pageuntil=
-
-# Block query parameters targeting specific internal pages
-Disallow: /*?title=Special:
-Disallow: /*?title=Special%3A
-Disallow: /*?*&title=Special:
-Disallow: /*?*&title=Special%3A
-Disallow: /*?title=User:
-Disallow: /*?title=User%3A
-Disallow: /*?*&title=User:
-Disallow: /*?*&title=User%3A
-Disallow: /*?title=File:
-Disallow: /*?title=File%3A
-Disallow: /*?*&title=File:
-Disallow: /*?*&title=File%3A
-Disallow: /*?title=Property:
-Disallow: /*?title=Property%3A
-Disallow: /*?*&title=Property:
-Disallow: /*?*&title=Property%3A
+Disallow: /*?limit=
+Disallow: /*?*&limit=
 
 ################
-## Bot Blocks ##
+## AI Blocks  ##
 ################
 
-# AI Bot list from https://github.com/TecharoHQ/anubis/blob/main/web/static/robots.txt
 User-agent: AddSearchBot
 User-agent: AgentTimes
 User-agent: AI2Bot
