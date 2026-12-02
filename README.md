@@ -196,6 +196,7 @@ We gratefully acknowledge the use of the following projects which are incorporat
 | phpdotenv | [https://github.com/vlucas/phpdotenv](https://github.com/vlucas/phpdotenv) | BSD-3-Clause |
 | Python | [https://www.python.org](https://www.python.org) | PSF-2.0 |
 | Silo | [https://silo.pgsty.com](https://silo.pgsty.com) | AGPL-3.0 |
+| SystemD | [https://systemd.io](https://systemd.io) | GPL-2.0 |
 | Valkey | [https://valkey.io](https://valkey.io) | BSD-3-Clause |
 
 # Aknowledgements
