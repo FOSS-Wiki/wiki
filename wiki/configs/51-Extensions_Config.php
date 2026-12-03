@@ -119,11 +119,12 @@ $egDraftsAutoSaveWait = 15;
 $cloudflareZoneId = $env('CLOUDFLARE_ZONE_ID');
 $cloudflarePurgeToken = $env('CLOUDFLARE_PURGE_TOKEN');
 
-if ($cloudflareZoneId !== '' && $cloudflarePurgeToken !== '') {
+if ($cloudflareZoneId !== '' && $cloudflarePurgeToken !== '' && $s3BucketDomain !== '') {
     $wgMultiPurgeCloudFlareZoneId = $cloudflareZoneId;
     $wgMultiPurgeCloudFlareApiToken = $cloudflarePurgeToken;
     $wgMultiPurgeEnabledServices = [ 'Cloudflare' ];
     $wgMultiPurgeServiceOrder = [ 'Cloudflare' ];
+    $wgMultiPurgeAllowedHosts = [ $s3BucketDomain ];
     $wgMultiPurgeRunInQueue = ($wgJobRunRate === 0);
 }
 

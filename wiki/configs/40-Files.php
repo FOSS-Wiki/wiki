@@ -58,3 +58,6 @@ $wgSVGNativeRendering = false;
 
 // https://www.mediawiki.org/wiki/Manual:$wgMaxUploadSize
 $wgMaxUploadSize = 67108864; // 64MB
+
+// https://www.mediawiki.org/wiki/Manual:$wgUploadPath
+$wgUploadPath = 'https://images.foss.wiki';
