@@ -1,5 +1,10 @@
 [
   {
+    "extension_name": "AdvancedSearch",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AdvancedSearch",
+    "install_type": "git"
+  },
+  {
     "extension_name": "AntiSpoof",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AntiSpoof",
     "install_type": "git",
@@ -36,6 +41,11 @@
   {
     "extension_name": "Description2",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Description2",
+    "install_type": "git"
+  },
+  {
+    "extension_name": "Disambiguator",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Disambiguator",
     "install_type": "git"
   },
   {

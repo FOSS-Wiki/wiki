@@ -14,6 +14,8 @@
 
 // https://www.mediawiki.org/wiki/Extension:AbuseFilter
 wfLoadExtension('AbuseFilter');
+// https://www.mediawiki.org/wiki/Extension:AdvancedSearch
+wfLoadExtension('AdvancedSearch');
 // https://www.mediawiki.org/wiki/Extension:AntiSpoof
 wfLoadExtension('AntiSpoof');
 // https://www.mediawiki.org/wiki/Extension:AWS
@@ -42,6 +44,8 @@ wfLoadExtensions(['ConfirmEdit', 'ConfirmEdit/Turnstile']);
 wfLoadExtension('ConsoleOutput');
 // https://www.mediawiki.org/wiki/Extension:Description2
 wfLoadExtension('Description2');
+// https://www.mediawiki.org/wiki/Extension:Disambiguator
+wfLoadExtension('Disambiguator');
 // https://www.mediawiki.org/wiki/Extension:Discord
 wfLoadExtension('Discord');
 // https://github.com/FOSS-Wiki/DiscordEmbed
