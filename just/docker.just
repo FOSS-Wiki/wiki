@@ -41,9 +41,12 @@ update:
     #!/usr/bin/env bash
     set -euo pipefail
     JUSTFILE_DIR="{{justfile_directory()}}"
+    ENV=$(just _detect-env)
+    if [ "$ENV" = "production" ]; then
+        just _check-sudo-dir
+    fi
     just _verify-file .env
     just _destructive-warning "This will pull the latest code, check the changelog before proceeding."
-    just _check-sudo-dir
 
     cd "$JUSTFILE_DIR"
 
@@ -56,8 +59,10 @@ update:
     echo "Pulling updated images..."
     docker compose pull --ignore-buildable
 
-    echo "Resetting permissions..."
-    just fix-perms
+    if [ "$ENV" = "production" ]; then
+        echo "Resetting permissions..."
+        just fix-perms
+    fi
 
     echo "Recreating updated containers..."
     docker compose up -d --remove-orphans

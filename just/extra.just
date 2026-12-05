@@ -83,22 +83,28 @@ db-status:
 
 # === System Services ===
 
-# Fix directory and file permissions (root:admin 770, .env 774, nginx/*.html 774)
+# Fix directory and file permissions
 fix-perms:
     #!/usr/bin/env bash
     set -euo pipefail
     just _check-sudo
 
+    OPENSEARCH_UID=999
+
+    mkdir -p valkey opensearch
+
     echo "Setting ownership to root:admin..."
-    sudo chown -R root:admin .
+    sudo find . -path ./opensearch -prune -o -exec chown root:admin {} +
 
-    echo "Setting permissions to 770..."
-    sudo chmod -R 770 .
+    echo "Setting dirs 775 / files 664..."
+    sudo find . -path ./opensearch -prune -o -type d -exec chmod 775 {} +
+    sudo find . -path ./opensearch -prune -o -type f -exec chmod 664 {} +
 
-    echo "Setting .env to 774..."
-    sudo chmod 774 .env
+    echo "Setting .env to 644..."
+    sudo chmod 644 .env
 
-    echo "Setting nginx/*.html to 774..."
-    sudo chmod 774 nginx/*.html
+    echo "Setting opensearch data dir..."
+    sudo chown -R 999:999 opensearch
+    sudo chmod 750 opensearch
 
     echo "Permissions fixed!"

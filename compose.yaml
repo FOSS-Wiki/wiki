@@ -114,7 +114,7 @@ services:
         soft: 65536
         hard: 65536
     volumes:
-      - ./opensearch:/usr/share/opensearch/data:Z
+      - ./opensearch:/var/lib/opensearch:Z
     networks:
       - wiki-network
     healthcheck:

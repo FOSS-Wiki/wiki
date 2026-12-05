@@ -43,7 +43,6 @@ This repository contains Mediawiki configurations used for the deployment of [fo
 7: Initialize the Mediawiki instance
 ```bash
     just mediawiki-init
-    just startup-tasks
     just fix-perms
 ```
 
@@ -147,7 +146,7 @@ To see all commands and their descriptions just type `just` when in the wiki dir
 |---------|-------------|
 | `build` | Build and pull all wiki images |
 | `db-status` | Verify database connectivity for the wiki |
-| `fix-perms` | Fix directory and file permissions (root:admin 770, .env 774). **Privileged**: Changes host permissions |
+| `fix-perms` | Fix directory and file permissions **Privileged**: Changes host permissions |
 | `health` | Check health status of all wiki containers |
 | `help` | Display comprehensive help for all available commands |
 | `local-files` | Setup local development environment files. **DESTRUCTIVE**: Overwrites existing .env files |
@@ -163,7 +162,7 @@ To see all commands and their descriptions just type `just` when in the wiki dir
 | `status` | Display comprehensive status of wiki deployment including containers, health, and database |
 | `stop` | Stop all running wiki containers |
 | `systemd-setup` | Setup sitemap generation and job queue as systemd timer services. **Privileged**: Installs systemd service files |
-| `update` | Pull latest code, build while running, then swap containers. **DESTRUCTIVE**: Pulls new code and updates containers, check changelog before running. **Privileged**: Changes host permissions |
+| `update` | Pull latest code, build while running, then swap containers. **DESTRUCTIVE**: Pulls new code and updates containers, check changelog before running. **Privileged (prod)**: Changes host permissions |
 # License
 
 Copyright 2026 FOSS Wiki and Contributors
