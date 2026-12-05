@@ -1,5 +1,10 @@
 [
   {
+    "extension_name": "AdvancedSearch",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AdvancedSearch",
+    "install_type": "git"
+  },
+  {
     "extension_name": "AntiSpoof",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AntiSpoof",
     "install_type": "git",
@@ -28,16 +33,6 @@
     "post_install_commands": ["composer install --no-dev"]
   },
   {
-    "extension_name": "CloudflarePurge",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/CloudflarePurge",
-    "install_type": "git"
-  },
-  {
-    "extension_name": "CodeMirror",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeMirror",
-    "install_type": "git"
-  },
-  {
     "extension_name": "ConsoleOutput",
     "extension_url": "https://github.com/BreezyOps/MediaWiki-ConsoleOutput",
     "install_type": "git",
@@ -46,6 +41,11 @@
   {
     "extension_name": "Description2",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Description2",
+    "install_type": "git"
+  },
+  {
+    "extension_name": "Disambiguator",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Disambiguator",
     "install_type": "git"
   },
   {
@@ -82,9 +82,10 @@
     "post_install_commands": ["composer install --no-dev"]
   },
   {
-    "extension_name": "LastModified",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/LastModified",
-    "install_type": "git"
+    "extension_name": "MultiPurge",
+    "extension_url": "https://github.com/octfx/mediawiki-extensions-MultiPurge",
+    "install_type": "git",
+    "git_branch": "master"
   },
   {
     "extension_name": "NewSignupPage",
@@ -98,30 +99,21 @@
     "post_install_commands": ["composer install --no-dev"]
   },
   {
-    "extension_name": "OpenGraphMeta",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/OpenGraphMeta",
+    "extension_name": "Popups",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Popups",
     "install_type": "git"
   },
   {
-    "extension_name": "OpenIDConnect",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/OpenIDConnect",
-    "install_type": "git"
-  },
-  {
-    "extension_name": "PluggableAuth",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/PluggableAuth",
-    "install_type": "git"
+    "extension_name": "SearchDigest",
+    "extension_url": "https://github.com/weirdgloop/mediawiki-extensions-SearchDigest",
+    "install_type": "git",
+    "git_branch": "main"
   },
   {
     "extension_name": "SimpleBatchUpload",
     "extension_url": "https://github.com/ProfessionalWiki/SimpleBatchUpload",
     "install_type": "composer",
     "post_install_commands": ["php composer.phar update mediawiki/simple-batch-upload"]
-  },
-  {
-    "extension_name": "SiteMetrics",
-    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/SiteMetrics",
-    "install_type": "git"
   },
   {
     "extension_name": "TabberNeue",
@@ -143,6 +135,11 @@
   {
     "extension_name": "UserMerge",
     "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/UserMerge",
+    "install_type": "git"
+  },
+  {
+    "extension_name": "WikiSEO",
+    "extension_url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/WikiSEO",
     "install_type": "git"
   }
 ]

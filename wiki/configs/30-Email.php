@@ -3,7 +3,7 @@
 /**
  * Email System Configuration
  *
- * PHP version 8.3
+ * PHP version 8.5
  *
  * @category Configuration
  * @package  FOSS-Wiki
@@ -19,13 +19,23 @@ $wgEnableEmail = true;
 $wgEnableUserEmail = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgEmergencyContact
-$wgEmergencyContact = $_ENV['EMERGENCY_EMAIL'];
+$wgEmergencyContact = $env('EMERGENCY_EMAIL', 'noreply@invalid.invalid');
 
 // https://www.mediawiki.org/wiki/Manual:$wgPasswordSender
-$wgPasswordSender = $_ENV['SMTP_SENDER'];
+$wgPasswordSender = $env('SMTP_SENDER', 'noreply@invalid.invalid');
 
 // https://www.mediawiki.org/wiki/Manual:$wgEmailAuthentication
 $wgEmailAuthentication = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgEmailConfirmToEdit
 $wgEmailConfirmToEdit = false;
+
+$wgSMTP = [
+  "host"      => $env('SMTP_HOST', ''),
+  "IDHost"    => $env('SMTP_DOMAIN', ''),
+  "localhost" => $env('SMTP_DOMAIN', ''),
+  "port"      => (int)$env('SMTP_PORT', '587'),
+  "auth"      => true,
+  "username"  => $env('SMTP_USERNAME', ''),
+  "password"  => $env('SMTP_PASSWORD', ''),
+];

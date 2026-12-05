@@ -3,7 +3,7 @@
 /**
  * Skin Configuration
  *
- * PHP version 8.3
+ * PHP version 8.5
  *
  * @category Configuration
  * @package  FOSS-Wiki
@@ -25,3 +25,6 @@ $wgEdititis = true;
 
 // https://www.mediawiki.org/wiki/Manual:$wgAllowUserCss
 $wgAllowUserCss = true;
+
+// https://www.mediawiki.org/wiki/Manual:$wgAllowSiteCSSOnRestrictedPages
+$wgAllowSiteCSSOnRestrictedPages = true;

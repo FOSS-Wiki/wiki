@@ -3,7 +3,7 @@
 /**
  * Extensions Loading
  *
- * PHP version 8.3
+ * PHP version 8.5
  *
  * @category Configuration
  * @package  FOSS-Wiki
@@ -13,7 +13,9 @@
  */
 
 // https://www.mediawiki.org/wiki/Extension:AbuseFilter
-// wfLoadExtension('AbuseFilter');
+wfLoadExtension('AbuseFilter');
+// https://www.mediawiki.org/wiki/Extension:AdvancedSearch
+wfLoadExtension('AdvancedSearch');
 // https://www.mediawiki.org/wiki/Extension:AntiSpoof
 wfLoadExtension('AntiSpoof');
 // https://www.mediawiki.org/wiki/Extension:AWS
@@ -32,18 +34,18 @@ wfLoadExtension('CirrusSearch');
 wfLoadExtension('Cite');
 // https://www.mediawiki.org/wiki/Extension:CiteThisPage
 wfLoadExtension('CiteThisPage');
-// https://www.mediawiki.org/wiki/Extension:CloudflarePurge
-wfLoadExtension('CloudflarePurge');
 // https://www.mediawiki.org/wiki/Extension:CodeEditor
 wfLoadExtension('CodeEditor');
 // https://www.mediawiki.org/wiki/Extension:CodeMirror
 wfLoadExtension('CodeMirror');
 // https://www.mediawiki.org/wiki/Extension:ConfirmEdit
-wfLoadExtensions([ 'ConfirmEdit', 'ConfirmEdit/Turnstile' ]);
+wfLoadExtensions(['ConfirmEdit', 'ConfirmEdit/Turnstile']);
 // https://www.mediawiki.org/wiki/Extension:ConsoleOutput
 wfLoadExtension('ConsoleOutput');
 // https://www.mediawiki.org/wiki/Extension:Description2
 wfLoadExtension('Description2');
+// https://www.mediawiki.org/wiki/Extension:Disambiguator
+wfLoadExtension('Disambiguator');
 // https://www.mediawiki.org/wiki/Extension:Discord
 wfLoadExtension('Discord');
 // https://github.com/FOSS-Wiki/DiscordEmbed
@@ -66,8 +68,6 @@ wfLoadExtension('Gadgets');
 wfLoadExtension('ImageMap');
 // https://www.mediawiki.org/wiki/Extension:InputBox
 wfLoadExtension('InputBox');
-// https://www.mediawiki.org/wiki/Extension:LastModified
-wfLoadExtension('LastModified');
 // https://www.mediawiki.org/wiki/Extension:Linter
 wfLoadExtension('Linter');
 // https://www.mediawiki.org/wiki/Extension:LoginNotify
@@ -76,6 +76,8 @@ wfLoadExtension('LoginNotify');
 wfLoadExtension('Math');
 // https://www.mediawiki.org/wiki/Extension:MultimediaViewer
 wfLoadExtension('MultimediaViewer');
+// https://www.mediawiki.org/wiki/Extension:MultiPurge
+wfLoadExtension('MultiPurge');
 // https://www.mediawiki.org/wiki/Extension:NewSignupPage
 wfLoadExtension('NewSignupPage');
 // https://www.mediawiki.org/wiki/Extension:Nuke
@@ -84,20 +86,20 @@ wfLoadExtension('Nuke');
 wfLoadExtension('OATHAuth');
 // https://www.mediawiki.org/wiki/Extension:OAuth
 wfLoadExtension('OAuth');
-// https://www.mediawiki.org/wiki/Extension:OpenGraphMeta
-wfLoadExtension('OpenGraphMeta');
 // https://www.mediawiki.org/wiki/Extension:PageImages
 wfLoadExtension('PageImages');
 // https://www.mediawiki.org/wiki/Extension:ParserFunctions
 wfLoadExtension('ParserFunctions');
-// https://www.mediawiki.org/wiki/Extension:PdfHandler
-wfLoadExtension('PdfHandler');
 // https://www.mediawiki.org/wiki/Extension:Poem
 wfLoadExtension('Poem');
+// https://www.mediawiki.org/wiki/Extension:Popups
+wfLoadExtension('Popups');
 // https://www.mediawiki.org/wiki/Extension:ReplaceText
 wfLoadExtension('ReplaceText');
 // https://www.mediawiki.org/wiki/Extension:Scribunto
 wfLoadExtension('Scribunto');
+// https://www.mediawiki.org/wiki/Extension:SearchDigest
+wfLoadExtension('SearchDigest');
 // https://www.mediawiki.org/wiki/Extension:SecureLinkFixer
 wfLoadExtension('SecureLinkFixer');
 // https://www.mediawiki.org/wiki/Extension:SimpleBatchUpload
@@ -120,9 +122,13 @@ wfLoadExtension('TemplateStylesExtender');
 wfLoadExtension('TextExtracts');
 // https://www.mediawiki.org/wiki/Extension:Thanks
 wfLoadExtension('Thanks');
+// https://www.mediawiki.org/wiki/Extension:TitleBlacklist
+wfLoadExtension('TitleBlacklist');
 // https://www.mediawiki.org/wiki/Extension:UserMerge
 wfLoadExtension('UserMerge');
 // https://www.mediawiki.org/wiki/Extension:VisualEditor
 wfLoadExtension('VisualEditor');
 // https://www.mediawiki.org/wiki/Extension:WikiEditor
 wfLoadExtension('WikiEditor');
+// https://www.mediawiki.org/wiki/Extension:WikiSEO
+wfLoadExtension('WikiSEO');

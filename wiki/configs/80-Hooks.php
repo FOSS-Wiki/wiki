@@ -3,7 +3,7 @@
 /**
  * The Mediawiki Hooks Configuration
  *
- * PHP version 8.3
+ * PHP version 8.5
  *
  * @category Configuration
  * @package  FOSS-Wiki
@@ -16,27 +16,7 @@
 use MediaWiki\Html\Html;
 use MediaWiki\Title\Title;
 
-// Redirect /index.php?title=Page to /Page
-$wgHooks['SkinTemplateNavigation::Universal'][] = function ($skin, &$links) {
-    foreach ($links as &$group) {
-        foreach ($group as &$tab) {
-            if (isset($tab['href'])) {
-                $tab['href'] = preg_replace_callback(
-                    '#/index\.php\?title=([^&]+)(&(.*))?#',
-                    function ($matches) {
-                        $title = $matches[1];
-                        $query = isset($matches[3]) ? '?' . $matches[3] : '';
-                        return '/' . $title . $query;
-                    },
-                    $tab['href']
-                );
-            }
-        }
-    }
-    return true;
-};
-
-// Remove unused groups: 'suppress', 'checkuser', 'push-subscription-manager', 'temporary-account-viewer', 'bureaucrat'
+// Remove unused groups: 'suppress', 'checkuser', 'push-subscription-manager', 'temporary-account-viewer'
 $wgHooks['MediaWikiServices'][] = static function () {
     global $wgGroupPermissions, $wgRevokePermissions, $wgAddGroups,
            $wgRemoveGroups, $wgGroupsAddToSelf, $wgGroupsRemoveFromSelf;
@@ -45,8 +25,7 @@ $wgHooks['MediaWikiServices'][] = static function () {
         'suppress',
         'checkuser',
         'push-subscription-manager',
-        'temporary-account-viewer',
-        'bureaucrat',
+        'temporary-account-viewer'
     ];
 
     foreach ($unusedGroups as $group) {
@@ -60,63 +39,54 @@ $wgHooks['MediaWikiServices'][] = static function () {
 };
 
 // Add custom footer links
-$wgHooks["SkinAddFooterLinks"][] = function ($sk, $key, &$footerlinks) {
-    if ($key !== "places") {
+$wgHooks['SkinAddFooterLinks'][] = function (Skin $skin, string $key, array &$footerlinks) {
+    if ($key !== 'places') {
         return;
     }
 
-    unset($footerlinks["about"], $footerlinks["privacy"], $footerlinks["disclaimers"]);
+    $rel = 'nofollow noreferrer noopener';
 
-    $rel = "nofollow noreferrer noopener";
+    $link = static function ($msg, $target) use ($skin, $rel) {
+        $attrs = str_starts_with($target, 'https://')
+            ? ['href' => $target, 'rel' => $rel]
+            : ['href' => Title::newFromText($target)->getFullURL()];
+
+        return Html::rawElement('a', $attrs, $skin->msg($msg)->escaped());
+    };
 
     // Column 1
-    $footerlinks["about"] = Html::rawElement(
-        "a",
-        ["href" => Title::newFromText("FW:About")->getFullURL()],
-        $sk->msg("footer-about")->escaped(),
-    );
-    $footerlinks["guidelines"] = Html::rawElement(
-        "a",
-        ["href" => Title::newFromText("FW:Guidelines")->getFullURL()],
-        $sk->msg("footer-guidelines")->escaped(),
-    );
-    $footerlinks["disclaimers"] = Html::rawElement(
-        "a",
-        ["href" => Title::newFromText("FW:Disclaimer")->getFullURL()],
-        $sk->msg("footer-disclaimer")->escaped(),
-    );
+    $footerlinks['about']        = $link('footer-about', 'FW:About');
+    $footerlinks['guidelines']   = $link('footer-guidelines', 'FW:Guidelines');
+    $footerlinks['transparency'] = $link('footer-transparency', 'https://open.foss.wiki');
 
     // Column 2
-    $footerlinks["statuspage"] = Html::rawElement(
-        "a",
-        ["href" => "https://status.foss.wiki", "rel" => $rel],
-        $sk->msg("footer-statuspage")->escaped(),
-    );
-    $footerlinks["transparency"] = Html::rawElement(
-        "a",
-        ["href" => "https://open.foss.wiki", "rel" => $rel],
-        $sk->msg("footer-transparency")->escaped(),
-    );
-    $footerlinks["privacy"] = Html::rawElement(
-        "a",
-        ["href" => Title::newFromText("FW:Privacy_Policy")->getFullURL()],
-        $sk->msg("footer-privacy")->escaped(),
-    );
-
+    $footerlinks['statuspage']   = $link('footer-statuspage', 'https://status.foss.wiki');
+    $footerlinks['privacy']      = $link('footer-privacy', 'FW:Privacy_Policy');
+    $footerlinks['disclaimers']  = $link('footer-disclaimer', 'FW:Disclaimer');
     // Column 3
-    $footerlinks["discord"] = Html::rawElement(
-        "a",
-        ["href" => "https://discord.foss.wiki", "rel" => $rel],
-        $sk->msg("footer-discord")->escaped(),
-    );
-    $footerlinks["donate"] = Html::rawElement(
-        "a",
-        ["href" => "https://donate.foss.wiki", "rel" => $rel],
-        $sk->msg("footer-donate")->escaped(),
-    );
-    $footerlinks["github"] = Html::rawElement(
-        "a",
-        ["href" => "https://github.foss.wiki", "rel" => $rel],
-        $sk->msg("footer-github")->escaped(),
-    );
+    $footerlinks['discord']      = $link('footer-discord', 'https://discord.foss.wiki');
+    $footerlinks['donate']       = $link('footer-donate', 'https://donate.foss.wiki');
+    $footerlinks['github']       = $link('footer-github', 'https://github.foss.wiki');
 };
+
+// Clean up URL on links
+$wgHooks['GetLocalURL::Internal'][] = static function ($title, &$url, $query) {
+    global $wgScript;
+    $prefix = $wgScript . '?title=';
+    if (strpos($url, $prefix) !== 0) {
+        return;
+    }
+    $parts = explode('&', substr($url, strlen($prefix)), 2);
+    $url = '/' . $parts[0] . (($parts[1] ?? '') !== '' ? '?' . $parts[1] : '');
+};
+
+// Move history button to tools/action menu
+$wgHooks['SkinTemplateNavigation::Universal'][] = 'MoveHistoryToActions';
+function MoveHistoryToActions(SkinTemplate $sktemplate, array &$links)
+{
+    if (isset($links['views']['history'])) {
+        $historyLink = $links['views']['history'];
+        unset($links['views']['history']);
+        $links['actions'] = array_merge([ 'history' => $historyLink ], $links['actions'] ?? []);
+    }
+}
