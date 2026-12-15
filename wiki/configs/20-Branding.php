@@ -29,10 +29,10 @@ $wgAppleTouchIcon = "https://images.foss.wiki/Apple-touch-icon.png";
 // https://www.mediawiki.org/wiki/Manual:$wgFooterIcons
 $wgFooterIcons = [
     "copyright" => [
-        "copyright" => [
+        "ccbysa" => [
             "src" => "https://images.foss.wiki/Badge-ccbysa.svg",
             "url" => "https://creativecommons.org/licenses/by-sa/4.0/",
-            "alt" => "Creative Commons Attribution-ShareAlike 4.0 International"
+            "alt" => "Content licensed under Creative Commons Attribution-ShareAlike 4.0 International"
         ],
     ],
     "poweredby" => [
@@ -42,11 +42,18 @@ $wgFooterIcons = [
             "alt" => "Powered by MediaWiki",
         ]
     ],
-    "supportedby" => [
-        "foss" => [
+    "hostingprovided" => [
+        "fyrastack" => [
             "src" => "https://images.foss.wiki/Badge-fyrastack.svg",
             "url" => "https://fyrastack.com",
-            "alt" => "Supported by Fyra Stack",
+            "alt" => "Hosting Provided by Fyra Stack",
+        ]
+    ],
+    "supportedby" => [
+        "cloudflare" => [
+            "src" => "https://images.foss.wiki/Badge-cloudflare.svg",
+            "url" => "https://cloudflare.com",
+            "alt" => "Supported by Cloudflare Project Alexandria",
         ]
     ]
 ];
