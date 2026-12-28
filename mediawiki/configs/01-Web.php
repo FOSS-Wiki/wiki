@@ -100,12 +100,12 @@ $wgCdnServersNoPurge = [
 // https://www.mediawiki.org/wiki/Manual:$wgCSPHeader
 $wgCSPHeader = [
     'default-src' => [
-        'images.foss.wiki', // Our images S3
-        'upload.wikimedia.org', // Wikimedia Commons
-        'thumb.wikimedia.org', // Wikimedia Commons
-        'challenges.cloudflare.com' // Cloudflare Turnstile
+        'https://images.foss.wiki', // Our images S3
+        'https://upload.wikimedia.org', // Wikimedia Commons
+        'https://thumb.wikimedia.org', // Wikimedia Commons
+        'https://challenges.cloudflare.com' // Cloudflare Turnstile
     ],
-    'script-src' => [ 'challenges.cloudflare.com' ],
+    'script-src' => [ 'https://challenges.cloudflare.com' ],
     'includeCORS'    => true,
     'unsafeFallback' => true,
     'useNonces'      => false,
