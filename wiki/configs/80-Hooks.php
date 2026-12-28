@@ -110,3 +110,11 @@ $wgHooks['LocalUserCreated'][] = function ($user, $autocreated) {
         $om->saveOptions($user);
     }
 };
+
+// Add honeypot url to all pages hidden with nofollow directive
+$wgHooks['BeforePageDisplay'][] = function (OutputPage $out, Skin $skin) {
+    $out->prependHTML(
+        '<a href="/supersecrethoneypot/" rel="nofollow" tabindex="-1" aria-hidden="true" '
+        . 'style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Full archive</a>'
+    );
+};
