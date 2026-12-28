@@ -90,3 +90,23 @@ function MoveHistoryToActions(SkinTemplate $sktemplate, array &$links)
         $links['actions'] = array_merge([ 'history' => $historyLink ], $links['actions'] ?? []);
     }
 }
+
+// On accont creation detect date type for user preferences
+// https://www.mediawiki.org/wiki/Manual:$wgDefaultUserOptions
+$wgDefaultUserOptions['date'] = 'dmy';
+$wgHooks['LocalUserCreated'][] = function ($user, $autocreated) {
+    $header = RequestContext::getMain()->getRequest()->getHeader('Accept-Language');
+    if (!$header) {
+        return;
+    }
+    $first = strtolower(trim(explode(',', $header)[0]));
+    $format = null;
+    if ($first === 'en-us') {
+        $format = 'mdy';
+    }
+    if ($format) {
+        $om = MediaWiki\MediaWikiServices::getInstance()->getUserOptionsManager();
+        $om->setOption($user, 'date', $format);
+        $om->saveOptions($user);
+    }
+};
