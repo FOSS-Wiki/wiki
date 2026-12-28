@@ -4,3 +4,4 @@ Encryption: https://foss.wiki/security-at-fosswiki_public.asc
 Acknowledgments: https://foss.wiki/FW:Security
 Preferred-Languages: en
 Policy: https://foss.wiki/FW:Security
+Canonical: https://foss.wiki/.well-known/security.txt
