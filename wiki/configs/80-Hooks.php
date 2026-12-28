@@ -16,14 +16,13 @@
 use MediaWiki\Html\Html;
 use MediaWiki\Title\Title;
 
-// Remove unused groups: 'suppress', 'checkuser', 'push-subscription-manager', 'temporary-account-viewer'
+// Remove unused groups: 'suppress', 'push-subscription-manager', 'temporary-account-viewer'
 $wgHooks['MediaWikiServices'][] = static function () {
     global $wgGroupPermissions, $wgRevokePermissions, $wgAddGroups,
            $wgRemoveGroups, $wgGroupsAddToSelf, $wgGroupsRemoveFromSelf;
 
     $unusedGroups = [
         'suppress',
-        'checkuser',
         'push-subscription-manager',
         'temporary-account-viewer'
     ];
