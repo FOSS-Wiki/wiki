@@ -53,7 +53,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/wiki
 
-COPY wiki/composer.json /var/www/wiki/composer.json
+COPY mediawiki/composer.json /var/www/wiki/composer.json
 RUN --mount=type=cache,target=/root/.composer/cache \
     composer install --no-dev --optimize-autoloader --no-scripts --prefer-dist && \
     rm -f composer.json composer.lock
@@ -88,7 +88,7 @@ RUN --mount=type=cache,target=/tmp/mediawiki-cache \
 
 # Install Extensions
 ARG MEDIAWIKI_BRANCH
-COPY wiki/extensions.json wiki/install_extensions.py /tmp/
+COPY mediawiki/extensions.json mediawiki/install_extensions.py /tmp/
 RUN --mount=type=cache,target=/root/.composer/cache \
     python3 /tmp/install_extensions.py
 
@@ -98,7 +98,7 @@ RUN git clone --branch "${CITIZEN_VERSION}" --single-branch --depth 1 \
         https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git \
         /var/www/wiki/mediawiki/skins/Citizen
 
-COPY wiki/composer.local.json ./composer.local.json
+COPY mediawiki/composer.local.json ./composer.local.json
 RUN --mount=type=cache,target=/root/.composer/cache \
     composer update --no-dev --optimize-autoloader --no-scripts --prefer-dist
 
@@ -148,8 +148,8 @@ RUN set -eux && \
 
 COPY --link --from=mw-builder /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
 COPY --link --from=mw-builder /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
-COPY --link --chmod=644 wiki/php.ini /usr/local/etc/php/conf.d/custom.ini
-COPY --link --chmod=644 wiki/zzz-fpm-pool.conf /usr/local/etc/php-fpm.d/zzz-fpm-pool.conf
+COPY --link --chmod=644 mediawiki/php.ini /usr/local/etc/php/conf.d/custom.ini
+COPY --link --chmod=644 mediawiki/zzz-fpm-pool.conf /usr/local/etc/php-fpm.d/zzz-fpm-pool.conf
 
 # Fail the build if php can't load extensions
 RUN out="$(php -m 2>&1 >/dev/null)"; \
@@ -169,13 +169,13 @@ USER 1000:1000
 WORKDIR /var/www/wiki
 
 COPY --link --chown=0:0 --chmod=u=rwX,go=rX --from=mw-src /var/www/wiki .
-COPY --link --chown=0:0 --chmod=644 wiki/robots.txt ./mediawiki/robots.txt
-COPY --link --chown=0:0 --chmod=644 wiki/security-at-fosswiki_public.asc ./mediawiki/security-at-fosswiki_public.asc
-COPY --link --chown=0:0 --chmod=u=rwX,go=rX wiki/.well-known ./mediawiki/.well-known
-COPY --link --chown=0:0 --chmod=u=rwX,go=rX wiki/fonts ./mediawiki/fonts
-COPY --link --chown=0:0 --chmod=644 wiki/.well-known/security.txt ./mediawiki/security.txt
-COPY --link --chown=0:0 --chmod=u=rwX,go=rX wiki/configs/ ./configs/
-COPY --link --chown=0:1000 --chmod=640 wiki/LocalSettings.php ./mediawiki/LocalSettings.php
+COPY --link --chown=0:0 --chmod=644 mediawiki/robots.txt ./mediawiki/robots.txt
+COPY --link --chown=0:0 --chmod=644 mediawiki/security-at-fosswiki_public.asc ./mediawiki/security-at-fosswiki_public.asc
+COPY --link --chown=0:0 --chmod=u=rwX,go=rX mediawiki/.well-known ./mediawiki/.well-known
+COPY --link --chown=0:0 --chmod=u=rwX,go=rX mediawiki/fonts ./mediawiki/fonts
+COPY --link --chown=0:0 --chmod=644 mediawiki/.well-known/security.txt ./mediawiki/security.txt
+COPY --link --chown=0:0 --chmod=u=rwX,go=rX mediawiki/configs/ ./configs/
+COPY --link --chown=0:1000 --chmod=640 mediawiki/LocalSettings.php ./mediawiki/LocalSettings.php
 
 # Expose Port for FastCGI
 EXPOSE 9000
