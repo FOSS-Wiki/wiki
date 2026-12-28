@@ -16,6 +16,7 @@
 wfLoadSkin('Citizen');
 $wgCitizenEnablePreferences = true;
 $wgCitizenSearchDescriptionSource = "wikidata";
+$wgCitizenEnableManifest = false;
 
 // https://www.mediawiki.org/wiki/Manual:$wgDefaultSkin
 $wgDefaultSkin = "Citizen";
